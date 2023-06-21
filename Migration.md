@@ -1,5 +1,11 @@
 ## Guide from v2 to v3
 
+### Real world examples
+
+- https://github.com/vim-denops/denops.vim/pull/261/commits/16455a3342d7739bc282f52337bbec6981d0331a
+https://github.com/vim-denops/deno-denops-std/pull/215/commits/ef32620ed276b5e4de977b20505245a546cf6061
+- https://github.com/lambdalisue/gin.vim/pull/87/commits/d8ae09da315fd0577ccc35cff518ec98a01aaee2
+
 ### Use `assert` function with corresponding `is*` predicate functions instead of `assert*`
 
 #### Before
