@@ -1,4 +1,4 @@
-## From v2 to v3
+## Guide from v2 to v3
 
 ### Use `assert` function with corresponding `is*` predicate functions instead of `assert*`
 
@@ -172,7 +172,7 @@ if (is.ObjectOf({ foo: is.String, bar: is.Number })(a)) {
 }
 ```
 
-## From v1 to v2
+## Guide from v1 to v2
 
 1. Replace `ensure` or `assert` to corresponding specific functions (e.g.
    `ensureString` or `assertNumber`)
