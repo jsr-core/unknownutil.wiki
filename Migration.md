@@ -6,64 +6,37 @@
 - https://github.com/vim-denops/deno-denops-std/pull/215/commits/ef32620ed276b5e4de977b20505245a546cf6061
 - https://github.com/lambdalisue/gin.vim/pull/87/commits/d8ae09da315fd0577ccc35cff518ec98a01aaee2
 
-### Use `assert` function with corresponding `is*` predicate functions instead of `assert*`
+### Use `assert`, `ensure`, or `maybe` function with corresponding `is*` predicate functions instead of `assert*`, `ensure*`, or `maybe*`
 
 #### Before
 
 ```ts
-import { assertString } from "https://deno.land/x/unknownutil@v2.1.1/mod.ts";
+import {
+  assertString,
+  ensureString,
+  maybeString,
+} from "https://deno.land/x/unknownutil@v2.1.1/mod.ts";
 
 const x: unknown = "Hello";
 assertString(x);
+const _ = ensureString(x);
+const __ = maybeString(x) ?? "default";
 ```
 
 #### After
 
 ```ts
-import { is, assert } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
+import {
+  assert,
+  ensure,
+  is,
+  maybe,
+} from "https://deno.land/x/unknownutil@v3.0.2/mod.ts";
 
 const x: unknown = "Hello";
 assert(x, is.String);
-```
-
-### Use `ensure` function with corresponding `is*` predicate functions instead of `ensure*`
-
-#### Before
-
-```ts
-import { ensureString } from "https://deno.land/x/unknownutil@v2.1.1/mod.ts";
-
-const x: unknown = "Hello";
-const _ = ensureString(x);
-```
-
-#### After
-
-```ts
-import { is, ensure } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
-
-const x: unknown = "Hello";
 const _ = ensure(x, is.String);
-```
-
-### Use `maybe` function with corresponding `is*` predicate functions instead of `maybe*`
-
-#### Before
-
-```ts
-import { maybeString } from "https://deno.land/x/unknownutil@v2.1.1/mod.ts";
-
-const x: unknown = "Hello";
-const _ = maybeString(x) ?? "default";
-```
-
-#### After
-
-```ts
-import { is, maybe } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
-
-const x: unknown = "Hello";
-const _ = maybe(x, is.String) ?? "default";
+const __ = maybe(x, is.String) ?? "default";
 ```
 
 ### Use `is.ArrayOf` function instead of the second argument of `isArray`
@@ -112,7 +85,7 @@ if (isObject(x)) {
 import { is } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
 
 const x: unknown = { a: "a", b: "b", c: "c" };
-if (is.Object(x)) {
+if (is.Record(x)) {
   // ...
 }
 ```
@@ -139,7 +112,7 @@ if (isObject(x, isString)) {
 import { is } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
 
 const x: unknown = { a: "a", b: "b", c: "c" };
-if (is.ObjectOf(is.String)(x)) {
+if (is.RecordOf(is.String)(x)) {
   // ...
 }
 ```
@@ -168,7 +141,8 @@ if (isLike({ foo: "", bar: 0 }, a)) {
 import { is } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
 
 const a: unknown = ["a", 0, "b"];
-if (is.TupleOf([is.String, is.Number, is.String])(x)) {
+// NOTE that `isTupleOf` require `readonly` array (`as const`)
+if (is.TupleOf([is.String, is.Number, is.String] as const)(x)) {
   // ...
 }
 
