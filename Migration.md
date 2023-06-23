@@ -31,7 +31,7 @@ import {
   ensure,
   is,
   maybe,
-} from "https://deno.land/x/unknownutil@v3.0.2/mod.ts";
+} from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
 
 const x: unknown = "Hello";
 assert(x, is.String);
@@ -58,7 +58,7 @@ if (isArray(x, isString)) {
 #### After
 
 ```ts
-import { is } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
+import { is } from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
 
 const x: unknown = ["a", "b", "c"];
 if (is.ArrayOf(is.String)(x)) {
@@ -82,7 +82,7 @@ if (isObject(x)) {
 #### After
 
 ```ts
-import { is } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
+import { is } from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
 
 const x: unknown = { a: "a", b: "b", c: "c" };
 if (is.Record(x)) {
@@ -109,7 +109,7 @@ if (isObject(x, isString)) {
 #### After
 
 ```ts
-import { is } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
+import { is } from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
 
 const x: unknown = { a: "a", b: "b", c: "c" };
 if (is.RecordOf(is.String)(x)) {
@@ -138,7 +138,7 @@ if (isLike({ foo: "", bar: 0 }, a)) {
 #### After
 
 ```ts
-import { is } from "https://deno.land/x/unknownutil@v3.0.0/mod.ts";
+import { is } from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
 
 const a: unknown = ["a", 0, "b"];
 // NOTE that `isTupleOf` require `readonly` array (`as const`)
