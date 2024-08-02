@@ -1,14 +1,12 @@
-## Guide from v2 to v3
-
-### Real world examples
+# Real world examples
 
 - https://github.com/vim-denops/denops.vim/pull/261/commits/16455a3342d7739bc282f52337bbec6981d0331a
 - https://github.com/vim-denops/deno-denops-std/pull/215/commits/ef32620ed276b5e4de977b20505245a546cf6061
 - https://github.com/lambdalisue/gin.vim/pull/87/commits/d8ae09da315fd0577ccc35cff518ec98a01aaee2
 
-### Use `assert`, `ensure`, or `maybe` function with corresponding `is*` predicate functions instead of `assert*`, `ensure*`, or `maybe*`
+## Use `assert`, `ensure`, or `maybe` function with corresponding `is*` predicate functions instead of `assert*`, `ensure*`, or `maybe*`
 
-#### Before
+### Before
 
 ```ts
 import {
@@ -23,7 +21,7 @@ const _ = ensureString(x);
 const __ = maybeString(x) ?? "default";
 ```
 
-#### After
+### After
 
 ```ts
 import {
@@ -39,9 +37,9 @@ const _ = ensure(x, is.String);
 const __ = maybe(x, is.String) ?? "default";
 ```
 
-### Use `is.ArrayOf` function instead of the second argument of `isArray`
+## Use `is.ArrayOf` function instead of the second argument of `isArray`
 
-#### Before
+### Before
 
 ```ts
 import {
@@ -55,7 +53,7 @@ if (isArray(x, isString)) {
 }
 ```
 
-#### After
+### After
 
 ```ts
 import { is } from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
@@ -66,9 +64,9 @@ if (is.ArrayOf(is.String)(x)) {
 }
 ```
 
-### Use `is.Record` function instead of `isObject`
+## Use `is.Record` function instead of `isObject`
 
-#### Before
+### Before
 
 ```ts
 import { isObject } from "https://deno.land/x/unknownutil@v2.1.1/mod.ts";
@@ -79,7 +77,7 @@ if (isObject(x)) {
 }
 ```
 
-#### After
+### After
 
 ```ts
 import { is } from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
@@ -90,9 +88,9 @@ if (is.Record(x)) {
 }
 ```
 
-### Use `is.RecordOf` function instead of the second argument of `isObject`
+## Use `is.RecordOf` function instead of the second argument of `isObject`
 
-#### Before
+### Before
 
 ```ts
 import {
@@ -106,7 +104,7 @@ if (isObject(x, isString)) {
 }
 ```
 
-#### After
+### After
 
 ```ts
 import { is } from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
@@ -117,9 +115,9 @@ if (is.RecordOf(is.String)(x)) {
 }
 ```
 
-### Use `is.*Of` functions instead of `isLike`
+## Use `is.*Of` functions instead of `isLike`
 
-#### Before
+### Before
 
 ```ts
 import { isLike } from "https://deno.land/x/unknownutil@v2.1.1/mod.ts";
@@ -135,7 +133,7 @@ if (isLike({ foo: "", bar: 0 }, a)) {
 }
 ```
 
-#### After
+### After
 
 ```ts
 import { is } from "https://deno.land/x/unknownutil@v3.0.1/mod.ts";
