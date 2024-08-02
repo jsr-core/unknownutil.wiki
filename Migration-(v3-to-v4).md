@@ -22,7 +22,7 @@
 
 # Migration script
 
-1. Update `jsr:@core/unknownutil@^3.0.0` to `jsr:@core/unknownutil@^4.0.0`
+1. Update `jsr:@core/unknownutil@^3.0.0` to `jsr:@core/unknownutil@^4.0.0` in import map
 2. Execute the following migration script for simple replacements
 
 ```ts
