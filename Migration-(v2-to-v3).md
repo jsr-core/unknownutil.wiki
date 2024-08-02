@@ -4,6 +4,8 @@
 - https://github.com/vim-denops/deno-denops-std/pull/215/commits/ef32620ed276b5e4de977b20505245a546cf6061
 - https://github.com/lambdalisue/gin.vim/pull/87/commits/d8ae09da315fd0577ccc35cff518ec98a01aaee2
 
+# Details
+
 ## Use `assert`, `ensure`, or `maybe` function with corresponding `is*` predicate functions instead of `assert*`, `ensure*`, or `maybe*`
 
 ### Before
