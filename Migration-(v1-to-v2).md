@@ -1,5 +1,3 @@
-## Guide from v1 to v2
-
 1. Replace `ensure` or `assert` to corresponding specific functions (e.g.
    `ensureString` or `assertNumber`)
 2. Rename `xxxxxNone` to `xxxxxNullish` (e.g. `isNone` to `isNullish`)
